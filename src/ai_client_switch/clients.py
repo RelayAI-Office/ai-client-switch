@@ -558,9 +558,14 @@ def apply_codex(
     except OSError:
         is_same_as_snippet = False
 
-    if path.exists() and not replace and not dry_run:
-        # 只要指向已有非本工具专属片段的文件（含 Windows 尾点别名如 config.toml. 或硬链接），默认一律拒绝覆盖
-        if normalized_name == "config.toml" or not is_same_as_snippet:
+    if not replace and not dry_run:
+        sibling_config = path.with_name("config.toml")
+        if normalized_name == "config.toml" and (path.exists() or sibling_config.exists()):
+            raise ValueError(
+                f"安全拦截：检测到目标或同目录已存在 config.toml ({path})。为防止丢失既有 Codex MCP、插件与项目配置，"
+                f"默认仅允许写入专属片段 ai-client-switch.provider.toml；若确认替换请显式传入 --replace。"
+            )
+        if path.exists() and not is_same_as_snippet:
             raise ValueError(
                 f"安全拦截：目标文件 {path} 已存在。为防止丢失既有 Codex MCP、插件与项目配置，"
                 f"默认仅允许覆写专属片段 ai-client-switch.provider.toml；若确认替换现有文件请显式传入 --replace。"

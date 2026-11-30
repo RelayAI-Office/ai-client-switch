@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import threading
@@ -95,6 +96,8 @@ class DoctorTestCase(unittest.TestCase):
                     ),
                     encoding="utf-8",
                 )
+                if os.name != "nt":
+                    os.chmod(claude_cfg, 0o600)
                 items = diagnose_claude_code(config_path=claude_cfg, online=True)
                 self.assertEqual([i.code for i in items], ["CLAUDE_CODE_OK"])
         finally:
