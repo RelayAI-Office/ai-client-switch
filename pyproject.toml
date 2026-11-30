@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-client-switch"
+version = "0.1.0"
+description = "Zero-dependency CLI to configure, diagnose, compare, and estimate LLM models across Claude Code, WorkBuddy, Codex, and OpenAI-compatible clients."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["llm", "ai-cli", "claude-code", "workbuddy", "codex", "openai-compatible", "model-compare"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.scripts]
+ai-client-switch = "ai_client_switch.cli:main"
+acs = "ai_client_switch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/RelayAI-Office/ai-client-switch"
+Documentation = "https://github.com/RelayAI-Office/ai-client-switch#readme"
+Issues = "https://github.com/RelayAI-Office/ai-client-switch/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
